@@ -12,6 +12,7 @@ dependencies = [
     "markitdown-code",
     "markitdown[audio-transcription,docx,outlook,pdf,pptx,xls,xlsx,youtube-transcription]>=0.1.10,<2.0",
     "pyside6-essentials>=6.8",
+    "requests>=2.34.2",
 ]
 
 [project.scripts]
@@ -33,6 +34,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "pytest-qt>=4.5.0",
     "ruff>=0.17.8",
+    "types-requests>=2.33.0.20261030",
 ]
 
 
@@ -54,3 +56,9 @@ files = ["src"]
 testpaths = ["tests"]
 qt_api = "pyside6"
 addopts = "--cov=doctomd --cov-report=term-missing"
+
+[tool.coverage.run]
+omit = ["src/doctomd/__main__.py", "src/doctomd/ui/*"]
+
+[tool.coverage.report]
+fail_under = 80
