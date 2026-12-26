@@ -1,0 +1,55 @@
+[project]
+name = "doctomd"
+version = "0.1.0"
+description = "Convert documents, web pages and code files into AI-ready Markdown"
+readme = "README.md"
+authors = [
+    { name = "Akila Jayasinghe", email = "akilajayasinngheofficial@gmail.com" }
+]
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "keyring>=25.7.0",
+    "markitdown-code",
+    "markitdown[audio-transcription,docx,outlook,pdf,pptx,xls,xlsx,youtube-transcription]>=0.1.10,<2.0",
+    "pyside6-essentials>=6.8",
+]
+
+[project.scripts]
+doctomd = "doctomd.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+markitdown-code = { git = "https://github.com/Akila-Jayasinghe/markitdown-code" }
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pre-commit>=4.7.0",
+    "pyinstaller>=6.22.3",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-qt>=4.5.0",
+    "ruff>=0.17.8",
+]
+
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+qt_api = "pyside6"
+addopts = "--cov=doctomd --cov-report=term-missing"
