@@ -58,7 +58,7 @@ qt_api = "pyside6"
 addopts = "--cov=doctomd --cov-report=term-missing"
 
 [tool.coverage.run]
-omit = ["src/doctomd/__main__.py", "src/doctomd/ui/*"]
+omit = ["src/doctomd/__main__.py", "src/doctomd/app.py"]
 
 [tool.coverage.report]
 fail_under = 80
